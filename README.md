@@ -2,8 +2,6 @@
 
 Terraform module which creates Compute Instance resources on Oracle Cloud Infrastructure (OCI).
 
-Designed to be familiar to users of the [terraform-aws-modules/ec2-instance/aws](https://github.com/terraform-aws-modules/terraform-aws-ec2-instance) module: the same variable names where the concept is shared, the same file structure, with OCI resource names where the two clouds differ. See [docs/feature_parity.md](docs/feature_parity.md) for the full mapping.
-
 Available on the [Terraform Registry](https://registry.terraform.io/modules/terraform-oci-modules/compute-instance/oci) and the [OpenTofu Registry](https://search.opentofu.org/module/terraform-oci-modules/compute-instance/oci). The same `source` works with `terraform init` and `tofu init`.
 
 ## Usage
@@ -132,7 +130,9 @@ Per-resource overrides follow the same pair: `instance_tags` / `instance_defined
 
 Each example ships with a [`terraform test`](https://developer.hashicorp.com/terraform/language/tests) file that applies real OCI resources, asserts key outputs, then destroys on completion. See [docs/testing.md](docs/testing.md) for prerequisites, OCI auth setup, and how to run the tests.
 
-## AWS to OCI feature parity
+## Coming from AWS
+
+Designed to be familiar to users of the [terraform-aws-modules/ec2-instance/aws](https://github.com/terraform-aws-modules/terraform-aws-ec2-instance) module: the same variable names where the concept is shared, the same file structure, with OCI resource names where the two clouds differ.
 
 See [docs/feature_parity.md](docs/feature_parity.md) for the full comparison against
 `terraform-aws-modules/ec2-instance/aws`: feature, variable and output mapping, what is not
@@ -140,7 +140,7 @@ applicable to OCI, and what is not yet implemented.
 
 ## Related Projects
 
-### Official Oracle module
+### Other OCI modules
 
 Oracle maintains official Terraform modules for OCI compute resources:
 [oracle-terraform-modules/terraform-oci-compute-instance](https://github.com/oracle-terraform-modules/terraform-oci-compute-instance)

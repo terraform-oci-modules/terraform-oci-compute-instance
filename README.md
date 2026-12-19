@@ -4,6 +4,8 @@ Terraform module which creates Compute Instance resources on Oracle Cloud Infras
 
 Designed to be familiar to users of the [terraform-aws-modules/ec2-instance/aws](https://github.com/terraform-aws-modules/terraform-aws-ec2-instance) module: the same variable names where the concept is shared, the same file structure, with OCI resource names where the two clouds differ. See [docs/feature_parity.md](docs/feature_parity.md) for the full mapping.
 
+Available on the [Terraform Registry](https://registry.terraform.io/modules/terraform-oci-modules/compute-instance/oci) and the [OpenTofu Registry](https://search.opentofu.org/module/terraform-oci-modules/compute-instance/oci). The same `source` works with `terraform init` and `tofu init`.
+
 ## Usage
 
 ```hcl

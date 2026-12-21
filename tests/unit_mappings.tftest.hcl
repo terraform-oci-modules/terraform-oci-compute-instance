@@ -11,16 +11,30 @@ mock_provider "oci" {
   mock_data "oci_identity_availability_domains" {
     defaults = {
       availability_domains = [
-        { name = "AD-1" },
-        { name = "AD-2" },
-        { name = "AD-3" },
+        { name = "AD-1", id = "ocid1.availabilitydomain.mock.AD-1", compartment_id = "ocid1.tenancy.mock" },
+        { name = "AD-2", id = "ocid1.availabilitydomain.mock.AD-2", compartment_id = "ocid1.tenancy.mock" },
+        { name = "AD-3", id = "ocid1.availabilitydomain.mock.AD-3", compartment_id = "ocid1.tenancy.mock" },
       ]
     }
   }
 
   mock_data "oci_core_vnic_attachments" {
     defaults = {
-      vnic_attachments = [{ vnic_id = "ocid1.vnic.oc1..aaaaaaaaunit" }]
+      vnic_attachments = [{
+        vnic_id             = "ocid1.vnic.oc1..aaaaaaaaunit"
+        availability_domain = "AD-1"
+        compartment_id      = "ocid1.compartment.oc1..aaaaaaaaunit"
+        create_vnic_details = []
+        display_name        = ""
+        id                  = "ocid1.vnicattachment.oc1..aaaaaaaaunit"
+        instance_id         = "ocid1.instance.oc1..aaaaaaaaunit"
+        nic_index           = 0
+        state               = "ATTACHED"
+        subnet_id           = "ocid1.subnet.oc1..aaaaaaaaunit"
+        time_created        = ""
+        vlan_id             = ""
+        vlan_tag            = 0
+      }]
     }
   }
 }

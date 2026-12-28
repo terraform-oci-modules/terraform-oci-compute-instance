@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.1](https://github.com/terraform-oci-modules/terraform-oci-compute-instance/compare/v0.5.0...v0.5.1) (2026-12-28)
+
+### Bug Fixes
+
+* Keep volume and VNIC attachments when an NSG is added ([#9](https://github.com/terraform-oci-modules/terraform-oci-compute-instance/issues/9)) ([5783a13](https://github.com/terraform-oci-modules/terraform-oci-compute-instance/commit/5783a1336fc3d2b26ccb603c3e925cc281811c43))
+
 ## [0.5.0](https://github.com/terraform-oci-modules/terraform-oci-compute-instance/compare/v0.4.0...v0.5.0) (2026-10-18)
 
 ### Features

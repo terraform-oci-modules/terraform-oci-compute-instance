@@ -29,7 +29,7 @@ locals {
 resource "oci_core_volume_backup_policy_assignment" "boot" {
   count = local.create && local.backup_policy_id != null ? 1 : 0
 
-  asset_id  = local.instance.boot_volume_id
+  asset_id  = local.boot_volume_id
   policy_id = local.backup_policy_id
 
   depends_on = [
@@ -85,7 +85,7 @@ resource "oci_core_volume_backup_policy_assignment" "block" {
 resource "oci_core_volume_attachment" "this" {
   for_each = local.create ? var.block_volumes : {}
 
-  instance_id     = local.instance.id
+  instance_id     = local.instance_id
   volume_id       = oci_core_volume.this[each.key].id
   attachment_type = each.value.attachment_type
   display_name    = "${var.name}-${each.key}-attachment"

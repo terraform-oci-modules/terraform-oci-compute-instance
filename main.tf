@@ -14,7 +14,13 @@ locals {
     var.create_nsg ? [oci_core_network_security_group.this[0].id] : []
   ))
 
-  # Canonical instance reference - works whether lifecycle ignore or not.
+  # IDs of whichever instance exists. Not through local.instance: its try() makes the
+  # whole object unknown when one attribute is (a new NSG, for example), and an
+  # unknown instance ID replaces every volume and VNIC attachment.
+  instance_id    = one(concat(oci_core_instance.ignore_image[*].id, oci_core_instance.this[*].id))
+  boot_volume_id = one(concat(oci_core_instance.ignore_image[*].boot_volume_id, oci_core_instance.this[*].boot_volume_id))
+
+  # Canonical instance reference for outputs - works whether lifecycle ignore or not.
   instance = try(
     oci_core_instance.ignore_image[0],
     oci_core_instance.this[0],
@@ -80,7 +86,7 @@ data "oci_core_vnic_attachments" "this" {
 
   compartment_id      = var.compartment_id
   availability_domain = local.availability_domain
-  instance_id         = local.instance.id
+  instance_id         = local.instance_id
 
   depends_on = [
     oci_core_instance.this,
@@ -101,7 +107,7 @@ data "oci_core_private_ips" "this" {
 data "oci_core_instance_credentials" "this" {
   count = local.create && var.is_windows_instance ? 1 : 0
 
-  instance_id = local.instance.id
+  instance_id = local.instance_id
 
   depends_on = [
     oci_core_instance.this,

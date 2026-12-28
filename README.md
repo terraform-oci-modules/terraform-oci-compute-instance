@@ -64,6 +64,12 @@ the number to the tenancy-specific AD name automatically:
 availability_domain = 1  # resolves to e.g. "abCD:US-ASHBURN-AD-1"
 ```
 
+## Renaming
+
+Changing `name` renames the instance in place but **replaces the `block_volumes`
+attachments**, because their names include it. The volumes and their data stay, but
+they are detached from the running instance and attached again: unmount them first.
+
 ## Public IP
 
 OCI supports two kinds of public IPs:

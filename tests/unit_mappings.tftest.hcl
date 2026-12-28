@@ -37,6 +37,21 @@ mock_provider "oci" {
       }]
     }
   }
+
+  mock_data "oci_core_volume_backup_policies" {
+    defaults = {
+      volume_backup_policies = [{
+        id                 = "ocid1.volumebackuppolicy.oc1..aaaaaaaagold"
+        display_name       = "gold"
+        compartment_id     = ""
+        defined_tags       = {}
+        destination_region = ""
+        freeform_tags      = {}
+        schedules          = []
+        time_created       = ""
+      }]
+    }
+  }
 }
 
 variables {
@@ -306,4 +321,36 @@ run "recovery_action_rejects_aws_values" {
   }
 
   expect_failures = [var.recovery_action]
+}
+
+# --- Attachments survive an NSG created in the same apply ----------------------
+
+run "instance_with_attachments" {
+  command = apply # the next run plans a change to it
+
+  variables {
+    boot_volume                 = { backup_policy = "gold" }
+    block_volumes               = { data = { size_in_gbs = 50 } }
+    secondary_network_interface = { b = { subnet_id = "ocid1.subnet.oc1..aaaaaaaaunit2" } }
+  }
+}
+
+# The new NSG's ID is unknown during the plan. The instance ID must stay known:
+# otherwise every attachment is replaced, which detaches volumes from a running VM.
+# The assertion cannot be evaluated, and fails, when an ID is unknown.
+run "new_nsg_keeps_attachments" {
+  command = plan
+
+  variables {
+    boot_volume                 = { backup_policy = "gold" }
+    block_volumes               = { data = { size_in_gbs = 50 } }
+    secondary_network_interface = { b = { subnet_id = "ocid1.subnet.oc1..aaaaaaaaunit2" } }
+    create_nsg                  = true
+    nsg_vcn_id                  = "ocid1.vcn.oc1..aaaaaaaaunit"
+  }
+
+  assert {
+    condition     = oci_core_volume_attachment.this["data"].instance_id != "" && oci_core_vnic_attachment.this["b"].instance_id != "" && oci_core_volume_backup_policy_assignment.boot[0].asset_id != ""
+    error_message = "The instance and boot volume IDs must stay known when an NSG is added."
+  }
 }

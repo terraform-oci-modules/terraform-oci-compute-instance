@@ -5,7 +5,7 @@
 resource "oci_core_vnic_attachment" "this" {
   for_each = local.create ? var.secondary_network_interface : {}
 
-  instance_id  = local.instance.id
+  instance_id  = local.instance_id
   display_name = coalesce(each.value.display_name, "${var.name}-${each.key}")
   nic_index    = each.value.nic_index
 
